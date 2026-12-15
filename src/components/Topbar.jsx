@@ -1,0 +1,6 @@
+import { useApp } from '../context/AppContext';
+
+export default function Topbar({ title, setActiveTab, search, setSearch, onLogout }) {
+  const { theme, setTheme, notifications, profile } = useApp();
+  return <header className="topbar"><div className="topbar-heading"><p className="breadcrumb">WORKSPACE <span>/</span> {title.toUpperCase()}</p><h1 className="page-title">{title}</h1></div><div className="topbar-actions"><label className="global-search"><span>⌕</span><input value={search} onChange={e=>{setSearch(e.target.value);if(e.target.value.trim())setActiveTab('search');}} placeholder="Search anything..." aria-label="Search tasks, notes, exams"/><kbd>⌘ K</kbd></label><button className="top-icon-btn notification-trigger" onClick={()=>setActiveTab('notifications')} aria-label="Notifications">♧{notifications.length>0&&<i>{notifications.length}</i>}</button><button className="top-icon-btn" onClick={()=>setTheme(theme==='dark'?'light':'dark')} aria-label="Toggle theme">{theme==='dark'?'☀':'◐'}</button><button className="top-user" onClick={()=>setActiveTab('settings')} title="Profile settings"><span className="avatar">{(profile?.name||'S').slice(0,1).toUpperCase()}</span></button><button className="logout-btn" onClick={onLogout}>Log out</button></div></header>;
+}
