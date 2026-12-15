@@ -1,0 +1,3 @@
+*.jsx linguist-generated=false
+*.jsx linguist-detectable=true
+*.jsx linguist-language=JavaScript

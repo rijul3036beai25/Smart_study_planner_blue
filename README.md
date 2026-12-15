@@ -26,3 +26,4 @@ A React + Vite student productivity dashboard with a white-and-blue interface.
 
 - The login/register flow is a classroom demonstration only. It stores demo credentials in browser localStorage and is not secure authentication. Do not use a real password. A production version should use a backend and secure password hashing/session management.
 - The project stores data in the current browser. Clearing browser storage removes locally saved data.
+
